@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -19,9 +20,15 @@ import java.util.concurrent.atomic.AtomicLong;
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)
 public class ApiRateLimitFilter extends OncePerRequestFilter {
 
-    private static final int MAX_REQUESTS = 60;
+    //private static final int MAX_REQUESTS = 60;
 
-    private static final long WINDOW_MILLIS = 60_000;
+    //private static final long WINDOW_MILLIS = 60_000;
+
+    @Value("${app.rate-limit.max-requests:60}")
+    private int MAX_REQUESTS;
+
+    @Value("${app.rate-limit.window-ms:60000}")
+    private long WINDOW_MILLIS;
 
     //保存不同 IP 的请求计数，支持并发访问
     private final ConcurrentHashMap<String, Window> requestCounts =

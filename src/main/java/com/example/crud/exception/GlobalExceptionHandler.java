@@ -1,5 +1,6 @@
 package com.example.crud.exception;
 
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -71,6 +72,24 @@ public class GlobalExceptionHandler {
                         401,
                         "Unauthorized",
                         "用户名或密码错误"
+                ));
+    }
+
+    /**
+     * Tomcat 查询参数解析异常：400
+     * 例如：请求参数中出现非法的空参数名
+     */
+    @ExceptionHandler(InvalidParameterException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidParameter(
+            InvalidParameterException ex) {
+
+        log.warn("Invalid HTTP request parameter: {}", ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(buildErrorBody(
+                        400,
+                        "Bad Request",
+                        "请求参数格式不正确"
                 ));
     }
 
