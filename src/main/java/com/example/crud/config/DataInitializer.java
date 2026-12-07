@@ -44,6 +44,8 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
+        validateSeedPasswords();
+
         // 创建三个测试账号
         SysUser userA = createAccount(
                 "audit_user_a",
@@ -115,5 +117,24 @@ public class DataInitializer implements CommandLineRunner {
         user.setOwner(owner);
 
         userRepository.save(user);
+    }
+
+    //三个种子账号密码分别检查。
+    //每个密码至少12个字符。
+    //密码为空或不足12位，应用启动初始化时直接失败。
+    //不输出实际密码，避免敏感信息泄露。
+    //app.seed.enabled=false 时，DataInitializer 不会创建，因此不会执行这些校验。
+    private void validateSeedPasswords() {
+        validatePassword("SEED_USER_A_PASSWORD", userAPassword);
+        validatePassword("SEED_USER_B_PASSWORD", userBPassword);
+        validatePassword("SEED_ADMIN_PASSWORD", adminPassword);
+    }
+
+    private void validatePassword(String name, String password) {
+        if (password == null || password.isBlank() || password.length() < 12) {
+            throw new IllegalStateException(
+                    name + " must be at least 12 characters"
+            );
+        }
     }
 }

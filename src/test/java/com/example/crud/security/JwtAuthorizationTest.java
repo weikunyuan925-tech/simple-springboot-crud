@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.not;
@@ -63,6 +64,13 @@ class JwtAuthorizationTest {
 
     private Long profileAId;
     private Long profileBId;
+
+    private static final AtomicInteger TEST_IP_COUNTER =
+            new AtomicInteger(220);
+
+    private String nextTestIp() {
+        return "192.0.2." + TEST_IP_COUNTER.getAndIncrement();
+    }
 
     @BeforeEach
     void setUp() {
@@ -333,6 +341,10 @@ class JwtAuthorizationTest {
 
         MvcResult result = mockMvc.perform(
                         post("/api/auth/login")
+                                .with(request -> {
+                                    request.setRemoteAddr(nextTestIp());
+                                    return request;
+                                })
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(loginRequest))
                 )

@@ -22,6 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.hamcrest.Matchers.hasItem;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -53,7 +54,13 @@ class JwtAuthenticationTest {
     @Autowired
     private ObjectMapper objectMapper;
     private Long ownedProfileId;
+//这样每次调用 nextTestIp()，都会得到一个不同的测试 IP。
+    private static final AtomicInteger TEST_IP_COUNTER =
+            new AtomicInteger(210);
 
+    private String nextTestIp() {
+        return "192.0.2." + TEST_IP_COUNTER.getAndIncrement();
+    }
     /**
      * 每个测试方法执行前：
      * 1. 创建或获取测试登录账号
@@ -118,6 +125,10 @@ class JwtAuthenticationTest {
         mockMvc.perform(
                         post("/api/auth/login")
                                 .contentType(MediaType.APPLICATION_JSON)
+                                .with(request -> {
+                                    request.setRemoteAddr(nextTestIp());
+                                    return request;
+                                })
                                 .content(
                                         objectMapper.writeValueAsString(
                                                 loginRequest
@@ -149,6 +160,10 @@ class JwtAuthenticationTest {
         mockMvc.perform(
                         post("/api/auth/login")
                                 .contentType(MediaType.APPLICATION_JSON)
+                                .with(request -> {
+                                    request.setRemoteAddr(nextTestIp());
+                                    return request;
+                                })
                                 .content(
                                         objectMapper.writeValueAsString(
                                                 loginRequest
@@ -229,6 +244,10 @@ class JwtAuthenticationTest {
         MvcResult result = mockMvc.perform(
                         post("/api/auth/login")
                                 .contentType(MediaType.APPLICATION_JSON)
+                                .with(request -> {
+                                    request.setRemoteAddr(nextTestIp());
+                                    return request;
+                                })
                                 .content(
                                         objectMapper.writeValueAsString(
                                                 loginRequest

@@ -148,14 +148,19 @@ class SecurityRegressionTest {
                 "password", TEST_PASSWORD
         );
 
-        // 第三步：不设置 Authorization 请求头，直接登录
+        // 第三步：不设置 Authorization 请求头，直接登录 ，给SEC-05 这次测试请求指定一个独立 IP：192.0.2.201
         mockMvc.perform(
                         post("/api/auth/login")
+                                .with(request -> {
+                                    request.setRemoteAddr("192.0.2.201");
+                                    return request;
+                                })
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(
                                         loginRequest
                                 ))
                 )
+
                 //.andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(
