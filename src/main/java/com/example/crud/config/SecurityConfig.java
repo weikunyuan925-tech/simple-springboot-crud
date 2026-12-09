@@ -38,10 +38,9 @@ public class SecurityConfig {
                 // REST API 使用 JWT，无状态认证，关闭 CSRF
                 .csrf(AbstractHttpConfigurer::disable)
 
-
-                // H2 Console 使用 iframe，需要允许同源页面
+                // 禁止页面被 iframe 嵌入
                 .headers(headers -> headers
-                        .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin)
+                        .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
                 )
 
                 // 无状态认证，不创建 HTTP Session,每次请求都必须通过 JWT 识别用户，不依赖服务器 Session。

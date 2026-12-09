@@ -31,9 +31,6 @@ public class ApiSecurityHeadersFilter extends OncePerRequestFilter {
             response.setHeader("Cache-Control", "no-store");
         }
 
-        // 禁止页面被其他网站通过 iframe 嵌入
-        response.setHeader("X-Frame-Options", "DENY");
-
         // 限制 Referer 请求头携带来源信息
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
 
