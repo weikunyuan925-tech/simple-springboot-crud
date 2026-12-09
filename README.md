@@ -186,7 +186,7 @@ mvn clean test
 
 ### Recorded Security Regression Results
 
-According to the existing T1–T4 regression report:
+According to the existing T1–T4 regression report, the historical test run recorded:
 
 | Metric | Result |
 |---|---:|
@@ -197,9 +197,12 @@ According to the existing T1–T4 regression report:
 | Skipped | 0 |
 | Pass rate | 100% |
 
-The project was also re-tested after upgrading to Spring Boot 4.1.3. The full Maven test suite completed successfully.
+#### Latest Full Maven Test Run
 
-These results describe the recorded test runs and covered scenarios; they do not prove the absence of all security vulnerabilities.
+On 2026-12-10, the complete Maven test suite was executed using:
+
+```powershell
+mvn clean test
 
 ## 7. Dependency Upgrade and Vulnerability Scanning
 
