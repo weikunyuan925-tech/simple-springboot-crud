@@ -205,6 +205,21 @@ On 2026-12-10, the complete Maven test suite was executed using:
 mvn clean test
 ```
 
+The recorded results were:
+
+| Metric | Result |
+|---|---:|
+| Test cases | 56 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Pass rate | 100% |
+| Build status | BUILD SUCCESS |
+
+The 56 test cases represent the total for this run, not an addition to the historical 48 test cases.
+
+These results describe the recorded test runs and covered scenarios; they do not prove the absence of all security vulnerabilities.
+
 ## 7. Dependency Upgrade and Vulnerability Scanning
 
 The project was upgraded from Spring Boot 3.2.0 to Spring Boot 4.1.3.
