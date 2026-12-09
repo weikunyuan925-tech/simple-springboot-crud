@@ -203,6 +203,7 @@ On 2026-12-10, the complete Maven test suite was executed using:
 
 ```powershell
 mvn clean test
+```
 
 ## 7. Dependency Upgrade and Vulnerability Scanning
 
